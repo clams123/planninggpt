@@ -1,0 +1,17 @@
+/* Photocards, chrome record and stage stickers. Local, static and PNG friendly. */
+.tp-idolpop{background:linear-gradient(120deg,#ffe5f1,#d8edff)}
+.tp-idolpop::before{content:"";position:absolute;right:6px;top:4px;width:37px;height:37px;border-radius:50%;background:radial-gradient(circle,transparent 0 11%,#fff 12% 16%,transparent 17%),conic-gradient(#bcddea,#fff,#f6a9c7,#fff,#a4d3e6);border:1px solid #adc0d0}
+.tp-idolpop::after{content:"POP!";inset:8px auto auto 9px;transform:rotate(-8deg);background:#bd265b;color:#fff;font:900 17px/28px "Segoe UI",sans-serif;padding:0 6px;border-radius:3px}
+.artboard.template-idolpop{isolation:isolate;background-color:#fff4fa}
+.artboard.template-idolpop::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 8% 22%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 60% 65%,#bd265b12 0 1px,transparent 2px);background-size:26px 26px,38px 38px}
+.variant-idolpop{padding:22px 22px 19px!important;border:2px solid #fff;border-radius:16px;box-shadow:0 5px 0 #a6a7b54d,0 10px 22px #7a345619;isolation:isolate}
+.variant-idolpop::before{content:"";position:absolute;top:0;right:0;bottom:0;width:8px;background:linear-gradient(180deg,#b7def0,#fff,#efb1c8,#fff);opacity:.8;z-index:1;pointer-events:none}
+.variant-idolpop::after{content:"✦";position:absolute;right:20px;top:19px;color:#bd265b;font:400 25px/1 sans-serif;z-index:1;pointer-events:none}
+.variant-idolpop .elDay__name{align-self:flex-start;max-width:calc(100% - 35px);padding:5px 10px;border:1px solid #bd265b;border-radius:5px;background:#fff9;color:#96334f;text-transform:uppercase;letter-spacing:1px;font-size:.82em}
+.variant-idolpop .elDay__time{color:#a51f50;font-size:1.5em!important;letter-spacing:-1px}
+.variant-idolpop .elDay__title{font-weight:800;letter-spacing:-.3px}
+.variant-idolpop .elDay__note{border-top:1px solid #96334f30;padding-top:8px;line-height:1.4;opacity:.85}
+.variant-idolpop .elDay__image{inset:0;border-radius:inherit}
+.variant-idolpop .elDay__image::after{background:linear-gradient(180deg,#27172b08,#27172b12 25%,#27172bdb 100%)}
+.variant-idolpop.hasImage .elDay__time{color:#fff}.variant-idolpop.hasImage .elDay__name{background:#fff4faed;color:#96334f}.variant-idolpop.hasImage .elDay__note{border-color:#ffffff5c}
+.variant-idolpop .starBadge{right:16px;top:62px;background:#bd265b;color:white}

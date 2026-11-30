@@ -9,7 +9,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <title>PlanningGPT V2 — Studio créatif</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23080b14'/%3E%3Cpath d='M17 14h30a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z' fill='%238b5cf6'/%3E%3Cpath d='M21 10v10M43 10v10M13 27h38' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='m32 33 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8Z' fill='%23f9a8d4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="v2.css?v=2.3.2">
+  <link rel="stylesheet" href="v2.css?v=2.6.8">
+  <link rel="stylesheet" href="idolpop.css?v=2.6.8">
+  <link rel="stylesheet" href="virtuoso.css?v=2.6.8">
+  <link rel="stylesheet" href="studio.css?v=2.6.8">
 </head>
 <body>
 <div class="app" id="appRoot">
@@ -18,7 +21,7 @@
       <div class="brandMark">✦</div>
       <div class="brandText">
         <strong>PlanningGPT</strong>
-        <small>Studio créatif · V2.3.2</small>
+        <small>Studio créatif · V2.6.8</small>
       </div>
     </div>
     <input class="projectName" id="projectName" maxlength="60" value="Mon planning Twitch" aria-label="Nom du projet">
@@ -36,6 +39,10 @@
 
   <main class="main">
     <aside class="sidebar" aria-label="Outils de création">
+      <div class="journeyHeader" aria-live="polite">
+        <span class="journeyEyebrow" id="journeyStep">ÉTAPE 01 / 04</span>
+        <strong id="journeyTitle">Prépare ta semaine</strong>
+      </div>
       <nav class="sideTabs" aria-label="Panneaux">
         <button class="tabBtn isActive" data-panel="planning" type="button" aria-selected="true"><span>1</span>Contenu</button>
         <button class="tabBtn" data-panel="templates" type="button" aria-selected="false"><span>2</span>Modèles</button>
@@ -61,7 +68,7 @@
           <div class="quickTemplatePicker">
             <span class="templatePreview quickTemplatePreview tp-cloud" id="quickTemplatePreview" aria-hidden="true"></span>
             <label class="field quickTemplateField"><span>Modèle du planning</span><select id="quickTemplateSelect" aria-label="Modèle à utiliser pour le planning rapide">
-              <option value="cloud">Cloud gaming</option><option value="cyber">Cyber HUD</option><option value="rpg">Twitch Live</option><option value="manga">Manga pop</option><option value="cozy">Cozy desk</option><option value="seasonboard">Carnet des saisons</option><option value="metalcore">Rituel d’acier</option><option value="arcade">RPG</option><option value="esport">Esport arena</option><option value="adventure">Aventure</option><option value="adventure2">Aventure 2</option><option value="agenda">Agenda éditorial</option><option value="polaroid">Mur Polaroid</option><option value="roadmap">Parcours live</option><option value="constellation">Résonance WuWa</option><option value="spotlight">Duo et +</option><option value="columns">Colonnes gaming</option><option value="bubblegrid">Grille pop</option><option value="horror">Horreur VHS</option><option value="violin">Partition de violon</option><option value="fantasy7">Fantasy VII</option><option value="neonduel">Duo Néon</option><option value="astralduo">Duo astral</option><option value="eventposter">Affiche</option>
+              <option value="idolpop">K-pop / J-pop</option><option value="cloud">Cloud gaming</option><option value="cyber">Cyber HUD</option><option value="rpg">Twitch Live</option><option value="manga">Manga pop</option><option value="cozy">Cozy desk</option><option value="seasonboard">Carnet des saisons</option><option value="arcade">RPG</option><option value="esport">Esport arena</option><option value="adventure">Aventure</option><option value="adventure2">Aventure 2</option><option value="agenda">Agenda éditorial</option><option value="polaroid">Mur Polaroid</option><option value="roadmap">Parcours live</option><option value="constellation">Résonance WuWa</option><option value="spotlight">Duo et +</option><option value="columns">Colonnes gaming</option><option value="bubblegrid">Grille pop</option><option value="horror">Horreur VHS</option><option value="violin">Partition de violon</option><option value="virtuoso">Violon sobre</option><option value="fantasy7">Fantasy VII</option><option value="neonduel">Duo Néon</option><option value="astralduo">Duo astral</option><option value="eventposter">Affiche</option>
             </select><small>Le rendu change tout de suite pour te permettre de vérifier ton choix.</small></label>
           </div>
           <button class="btn btn--primary btn--wide quickPlanningCreate" id="quickPlanningCreateBtn" type="button" disabled>Créer mon planning</button>
@@ -99,14 +106,15 @@
           </div>
           <div class="randomRecentWrap"><strong>Tirages récents</strong><div class="randomRecent" id="randomRecent"><small>Aucun tirage pour le moment.</small></div></div>
         </div>
+        <p class="panelHint">Choisis un univers. Ton contenu reste le même.</p>
         <div class="templateGrid">
+          <button class="templateCard" data-template="idolpop" data-category="creative" type="button"><span class="templatePreview tp-idolpop" aria-hidden="true"></span><strong>K-pop / J-pop</strong></button>
           <button class="templateCard" data-template="cloud" data-category="gaming" type="button"><span class="templatePreview tp-cloud"></span><strong>Cloud gaming</strong></button>
           <button class="templateCard" data-template="cyber" data-category="gaming" type="button"><span class="templatePreview tp-cyber"></span><strong>Cyber HUD</strong></button>
           <button class="templateCard" data-template="rpg" data-category="gaming" type="button"><span class="templatePreview tp-rpg"></span><strong>Twitch Live</strong></button>
           <button class="templateCard" data-template="manga" data-category="creative" type="button"><span class="templatePreview tp-manga"></span><strong>Manga pop</strong></button>
           <button class="templateCard" data-template="cozy" data-category="creative" type="button"><span class="templatePreview tp-cozy"></span><strong>Cozy desk</strong></button>
           <button class="templateCard" data-template="seasonboard" data-category="creative" type="button"><span class="templatePreview tp-seasonboard"></span><strong>Carnet des saisons</strong></button>
-          <button class="templateCard" data-template="metalcore" data-category="creative" type="button"><span class="templatePreview tp-metalcore"></span><strong>Rituel d’acier</strong></button>
           <button class="templateCard" data-template="arcade" data-category="gaming" type="button"><span class="templatePreview tp-arcade"></span><strong>RPG</strong></button>
           <button class="templateCard" data-template="esport" data-category="gaming" type="button"><span class="templatePreview tp-esport"></span><strong>Esport arena</strong></button>
           <button class="templateCard" data-template="adventure" data-category="gaming" type="button"><span class="templatePreview tp-adventure"></span><strong>Aventure</strong></button>
@@ -120,6 +128,7 @@
           <button class="templateCard" data-template="bubblegrid" data-category="layouts" type="button"><span class="templatePreview tp-bubblegrid"></span><strong>Grille pop</strong></button>
           <button class="templateCard" data-template="horror" data-category="creative" type="button"><span class="templatePreview tp-horror"></span><strong>Horreur VHS</strong></button>
           <button class="templateCard" data-template="violin" data-category="creative" type="button"><span class="templatePreview tp-violin"></span><strong>Partition de violon</strong></button>
+          <button class="templateCard" data-template="virtuoso" data-category="creative" type="button"><span class="templatePreview tp-virtuoso" aria-hidden="true"></span><strong>Violon sobre</strong></button>
           <button class="templateCard" data-template="fantasy7" data-category="gaming" type="button"><span class="templatePreview tp-fantasy7"></span><strong>Fantasy VII</strong></button>
           <button class="templateCard" data-template="neonduel" data-category="duo" type="button"><span class="templatePreview tp-neonduel"></span><strong>Duo Néon</strong></button>
           <button class="templateCard" data-template="astralduo" data-category="duo" type="button"><span class="templatePreview tp-astralduo"></span><strong>Duo astral</strong></button>
@@ -129,6 +138,7 @@
 
       <section class="sidePanel" data-panel-content="design">
         <div class="panelTitle"><h2>Design</h2><small>Style et arrière-plan</small></div>
+        <p class="panelHint">Le fond et le style, à ton rythme.</p>
         <details class="modelOptions"><summary>Personnaliser le modèle</summary><div class="modelOptionsBody">
           <label class="field"><span>Modificateur de thème</span><select id="modifierSelect"><option value="none">Original</option><option value="poster">🎬 Affiche événement</option><option value="ticket">🎟 Ticket cinéma</option><option value="restaurant">🍽 Menu restaurant</option><option value="rpg">⚔ Quête RPG</option><option value="logbook">▣ Journal de bord</option><option value="anime">爆 Saison anime</option><option value="marathon">🏁 Marathon</option><option value="release">🚀 Sortie de jeu</option><option value="subathon">🎯 Subathon</option><option value="indie">💎 Découverte indé</option><option value="challenge">☠ Challenge</option></select></label>
           <label class="field"><span>Typographie globale</span><select id="typePresetSelect"><option value="">Style du modèle</option><option value="modern">Moderne — Segoe UI</option><option value="elegant">Élégante — Georgia</option><option value="typewriter">Machine — Consolas</option><option value="hand">Manuscrite — Segoe Print</option><option value="comic">BD — Comic Sans</option><option value="condensed">Condensée — Bahnschrift</option></select></label>
@@ -151,7 +161,7 @@
             <button class="btn btn--wide backgroundColorReset" id="resetBackgroundColorsBtn" type="button">Couleurs du modèle</button>
           </div>
         </details>
-        <details class="modelOptions backgroundOptions"><summary>Arrière-plan du planning</summary><div class="modelOptionsBody">
+        <details class="modelOptions backgroundOptions" open><summary>Image et transparence</summary><div class="modelOptionsBody">
           <label class="switchBox"><input id="transparentBackground" type="checkbox"><span><strong>Fond transparent</strong><small>Le PNG conservera sa transparence derrière les éléments.</small></span></label>
           <div class="dayImageBox"><div><strong>Image de fond</strong><small id="backgroundImageStatus">Dégradé du modèle</small></div><select id="backgroundImageFit" aria-label="Adaptation de l’image de fond"><option value="cover">Remplir le planning</option><option value="contain">Afficher l’image entière</option><option value="fill">Étirer au planning</option></select><label class="field imageOpacityField"><span>Opacité de l’image <b id="backgroundImageOpacityValue">100 %</b></span><input id="backgroundImageOpacity" type="range" min="0" max="100" value="100"></label><label class="btn">Choisir<input class="hidden" id="backgroundImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button class="btn" id="cropBackgroundImageBtn" type="button">Ajuster</button><button class="btn btn--danger" id="removeBackgroundImageBtn" type="button">Retirer</button></div>
         </div></details>
@@ -167,9 +177,14 @@
         <div class="assetSection"><h3>Emojis</h3><div class="assetGrid" id="emojiGrid"></div></div>
         <div class="assetSection"><h3>Mes images</h3><label class="uploadBox">Importer une image<input class="hidden" id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"></label></div>
       </section>
+      <div class="journeyFooter" role="group" aria-label="Parcours de création">
+        <button class="btn journeyPrevious" id="journeyPreviousBtn" type="button" disabled>Précédent</button>
+        <button class="btn btn--primary journeyNext" id="journeyNextBtn" type="button">Choisir un modèle</button>
+      </div>
     </aside>
 
     <section class="workspace" aria-label="Zone de création">
+      <div class="previewContext"><div><span class="previewEyebrow">TON PLANNING</span><strong id="previewTemplateName">Cloud gaming</strong></div><span class="previewHint">Clique sur un élément pour le personnaliser</span></div>
       <div class="workspaceBar"><strong id="canvasLabel">Planning 16:9</strong><div class="preflightWrap"><button class="preflightStatus" id="preflightStatus" type="button" aria-live="polite" aria-expanded="false" aria-controls="preflightPanel">Prêt à exporter</button><div class="preflightPanel" id="preflightPanel" hidden><strong>Contrôle avant export</strong><div class="preflightIssues" id="preflightIssues"></div></div></div><div class="formatSwitch"><button class="toolBtn isActive" data-format="wide" type="button">16:9</button><button class="toolBtn" data-format="square" type="button">Carré</button><button class="toolBtn" id="toggleGridBtn" type="button">Grille</button></div></div>
       <div class="canvasViewport" id="canvasViewport"><div class="canvasSizer" id="canvasSizer"><div class="artboard" id="artboard" tabindex="0" aria-label="Canvas du planning"></div></div></div>
       <div class="workspaceFooter"><button class="toolBtn" id="zoomOutBtn" type="button" aria-label="Réduire le zoom">−</button><input id="zoomInput" type="range" min="20" max="120" value="60" aria-label="Zoom"><button class="toolBtn" id="zoomInBtn" type="button" aria-label="Augmenter le zoom">＋</button><span id="zoomValue">60%</span></div>
@@ -179,27 +194,27 @@
       <div class="inspectorHeader"><h2>Personnaliser</h2><button class="iconBtn" id="closeInspectorBtn" type="button" aria-label="Fermer">×</button></div>
       <div class="inspectorBody">
         <label class="layerChooser"><span>Calque actif</span><select id="layerSelect" aria-label="Choisir un calque"></select></label>
-        <div class="emptyState" id="emptyInspector">Sélectionne un élément du planning pour modifier sa position, sa taille et son style.</div>
+        <div class="emptyState" id="emptyInspector"><span class="emptyInspectorMark" aria-hidden="true">⌖</span><strong>À toi de jouer</strong><p>Clique sur une carte ou un texte dans le planning.</p><small>Ses réglages apparaîtront ici.</small></div>
         <div id="propertyPanel" hidden>
-          <div class="propertyGroup" id="positionProperties"><h3>Position et taille</h3><div class="grid2">
+          <details class="propertyGroup inspectorDisclosure" id="positionProperties"><summary>Position et taille</summary><div class="grid2">
             <label class="field"><span>X</span><input id="propX" type="number"></label><label class="field"><span>Y</span><input id="propY" type="number"></label>
             <label class="field"><span>Largeur</span><input id="propW" type="number" min="20"></label><label class="field"><span>Hauteur</span><input id="propH" type="number" min="20"></label>
-          </div><label class="field"><span>Rotation</span><input id="propRotation" type="range" min="-180" max="180" value="0"></label></div>
+          </div><label class="field"><span>Rotation</span><input id="propRotation" type="range" min="-180" max="180" value="0"></label></details>
           <div class="propertyGroup" id="textProperties"><h3>Contenu et typographie</h3>
             <label class="field" id="textContentField"><span>Contenu</span><textarea id="propText"></textarea></label>
-            <div class="grid2"><label class="field"><span>Taille</span><input id="propFontSize" type="number" min="8" max="240"></label><label class="field"><span>Police</span><select id="propFont"><option value="rounded">Arrondie</option><option value="sans">Moderne</option><option value="serif">Élégante</option><option value="typewriter">Machine</option><option value="hand">Manuscrite</option><option value="comic">Bande dessinée</option><option value="condensed">Condensée</option><option value="display">Affiche</option><option value="mono">Mono classique</option></select></label><label class="field"><span>Graisse</span><select id="propWeight"><option value="400">Normale</option><option value="700">Grasse</option><option value="900">Très grasse</option></select></label><label class="field"><span>Style</span><select id="propFontStyle"><option value="normal">Droit</option><option value="italic">Italique</option></select></label><label class="field"><span>Position horizontale</span><select id="propAlign"><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label><label class="field" id="propVAlignField"><span>Position verticale</span><select id="propVAlign"><option value="theme">Selon le modèle</option><option value="top">Haut</option><option value="center">Centre</option><option value="bottom">Bas</option></select></label><label class="field"><span>Casse</span><select id="propTransform"><option value="none">Normale</option><option value="uppercase">MAJUSCULES</option><option value="lowercase">minuscules</option></select></label></div>
+            <div class="grid2"><label class="field"><span>Taille</span><input id="propFontSize" type="number" min="8" max="240"></label><label class="field"><span>Police</span><select id="propFont"><option value="rounded">Arrondie</option><option value="sans">Moderne</option><option value="serif">Élégante</option><option value="calligraphic">Calligraphie</option><option value="typewriter">Machine</option><option value="hand">Manuscrite</option><option value="comic">Bande dessinée</option><option value="condensed">Condensée</option><option value="display">Affiche</option><option value="mono">Mono classique</option></select></label><label class="field"><span>Graisse</span><select id="propWeight"><option value="400">Normale</option><option value="700">Grasse</option><option value="900">Très grasse</option></select></label><label class="field"><span>Style</span><select id="propFontStyle"><option value="normal">Droit</option><option value="italic">Italique</option></select></label><label class="field"><span>Position horizontale</span><select id="propAlign"><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label><label class="field" id="propVAlignField"><span>Position verticale</span><select id="propVAlign"><option value="theme">Selon le modèle</option><option value="top">Haut</option><option value="center">Centre</option><option value="bottom">Bas</option></select></label><label class="field"><span>Casse</span><select id="propTransform"><option value="none">Normale</option><option value="uppercase">MAJUSCULES</option><option value="lowercase">minuscules</option></select></label></div>
             <label class="field"><span>Effet</span><select id="propTextEffect"><option value="none">Aucun</option><option value="soft">Ombre douce</option><option value="hard">Ombre franche</option><option value="neon">Néon</option><option value="outline">Contour</option></select></label>
           </div>
           <div class="propertyGroup" id="imageProperties" hidden><h3>Image</h3>
             <label class="field"><span>Adaptation au cadre</span><select id="propImageFit"><option value="cover">Remplir le cadre</option><option value="contain">Afficher l’image entière</option><option value="fill">Étirer au cadre</option></select></label>
             <div class="grid2"><button class="btn" id="cropImageBtn" type="button">Recadrer</button><label class="btn replaceImageBtn">Remplacer<input class="hidden" id="replaceImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"></label></div>
           </div>
-          <div class="propertyGroup" id="dayCardProperties" hidden><h3>Carte du jour</h3>
+          <details class="propertyGroup inspectorDisclosure" id="dayCardProperties" hidden><summary>Carte du jour</summary>
             <label class="field"><span>Composition du contenu</span><select id="propDayLayout"><option value="standard">Classique</option><option value="poster">Affiche illustrée</option><option value="feature">Jour en vedette</option><option value="image">Image seule</option></select></label>
             <div class="dayVisibilityGrid"><label><input id="propShowDayName" type="checkbox"> Jour</label><label><input id="propShowDayTime" type="checkbox"> Horaire</label><label><input id="propShowDayTitle" type="checkbox"> Titre</label><label><input id="propShowDayNote" type="checkbox"> Note</label></div>
             <button class="btn btn--wide" id="applyDayStyleAllBtn" type="button">Appliquer à toutes les cartes</button>
-          </div>
-          <div class="propertyGroup"><h3>Style</h3><div class="grid2"><label class="field" id="propColorField"><span>Couleur</span><input id="propColor" type="color"></label><label class="field" id="propFillField"><span>Fond</span><input id="propFill" type="color"></label></div><label class="field"><span>Opacité</span><input id="propOpacity" type="range" min="0" max="100" value="100"></label></div>
+          </details>
+          <details class="propertyGroup inspectorDisclosure"><summary>Couleurs et opacité</summary><div class="grid2"><label class="field" id="propColorField"><span>Couleur</span><input id="propColor" type="color"></label><label class="field" id="propFillField"><span>Fond</span><input id="propFill" type="color"></label></div><label class="field"><span>Opacité</span><input id="propOpacity" type="range" min="0" max="100" value="100"></label></details>
           <div class="grid2"><button class="btn" id="duplicateElementBtn" type="button">Dupliquer</button><button class="btn btn--danger" id="deleteElementBtn" type="button">Supprimer</button></div>
         </div>
         <details class="posterEditor" id="posterEditor" hidden>
@@ -255,6 +270,6 @@
 <script src="storage.js"></script>
 <script src="randomizer.js"></script>
 <script src="preflight.js"></script>
-<script src="v2.js?v=2.3.2"></script>
+<script src="v2.js?v=2.6.8"></script>
 </body>
 </html>

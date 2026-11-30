@@ -1,0 +1,22 @@
+/* Violon sobre — programme de récital, portrait d’instrument et typographie éditoriale. */
+.tp-virtuoso{background:#101618 url('assets/violinist-recital-v1.png') 6px 43%/34px auto no-repeat}
+.tp-virtuoso::after{inset:8px 8px 8px 48px;border-radius:0;background:repeating-linear-gradient(180deg,transparent 0 5px,#c4a4759c 5px 6px,transparent 6px 9px)}
+.artboard.template-virtuoso{isolation:isolate;background-color:#0c1214}
+.artboard.template-virtuoso::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 15% 72%,#a47d3b12,transparent 50%)}
+.role-recitalArtwork .elImage{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.role-recitalArtwork img{mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
+.role-recitalArtwork .elImage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#101617,transparent 15%,transparent 85%,#101617),linear-gradient(90deg,#101617,transparent 12%,transparent 88%,#101617)}
+.variant-virtuoso{padding:16px 24px!important;border:0;border-bottom:1px solid #c4a47540;border-radius:0;box-shadow:none;isolation:isolate;overflow:hidden;container-type:inline-size}
+.variant-virtuoso::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:2px;background:var(--card-accent,#c4a475);opacity:.65;z-index:1;pointer-events:none}
+.variant-virtuoso .elDay__name{position:absolute;top:12px;left:18px;width:130px;max-width:130px;padding:0;background:transparent;border:0;border-radius:0;color:#d6bb8d;font-family:inherit;font-style:inherit;font-weight:400;font-size:21px;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:visible;text-overflow:clip}
+.variant-virtuoso .elDay__time{position:absolute;left:150px;top:12px;bottom:auto;width:90px;margin:0;color:#f4eee2;font-size:22px;line-height:1.1}
+.variant-virtuoso .elDay__title{position:absolute;top:40px;left:18px;right:auto;width:222px;margin:0;font-weight:400;font-size:19px;line-height:1.2;letter-spacing:0}
+.variant-virtuoso .elDay__note{position:absolute;left:18px;right:auto;top:auto;bottom:10px;width:222px;margin:0;padding:0;border:0;font:400 11px/1.3 "Segoe UI",Arial,sans-serif;color:#c7bdac;opacity:1}
+.variant-virtuoso .elDay__image{inset:0;border-radius:0}
+.variant-virtuoso .elDay__scoreNotes{position:absolute;left:260px;right:18px;top:5px;bottom:5px;opacity:.9;z-index:1;pointer-events:none;overflow:hidden}
+.variant-virtuoso .elDay__scoreNotes img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.variant-virtuoso:has(.elDay__image) .elDay__scoreNotes{opacity:.9}
+.variant-virtuoso .elDay__image::after{background:linear-gradient(90deg,#0c1214e6,#0c121499 50%,#0c1214cc)}
+.variant-virtuoso.isStar{outline:1px solid #c4a475;outline-offset:3px;box-shadow:none;overflow:visible}
+.variant-virtuoso .starBadge{top:-12px;left:18px;right:auto;bottom:auto;padding:2px 6px;border-radius:0;background:#c4a475;color:#101618;font:700 9px/1.2 "Segoe UI",Arial,sans-serif;z-index:8;white-space:nowrap}
+@container(max-width:430px){.variant-virtuoso>.elDay__name,.variant-virtuoso>.elDay__time,.variant-virtuoso>.elDay__title,.variant-virtuoso>.elDay__note{position:relative;inset:auto;width:auto;max-width:100%}.variant-virtuoso>.elDay__time{margin:auto 0 0}.variant-virtuoso>.elDay__title,.variant-virtuoso>.elDay__note{margin:6px 0 0}.variant-virtuoso>.elDay__scoreNotes{position:relative;inset:auto;width:100%;height:60px;min-height:60px;order:6}}

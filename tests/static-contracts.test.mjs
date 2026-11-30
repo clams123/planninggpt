@@ -37,10 +37,131 @@ test('un bouton Reset compact réutilise la réinitialisation existante depuis l
   assert.match(css,/\.topResetBtn\{/);
 });
 
-test('les vingt-quatre modèles de l’interface possèdent un style V2',()=>{
+test('les vingt-cinq modèles de l’interface possèdent un style V2',()=>{
   const templates=[...html.matchAll(/data-template="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(templates.length,24);
+  assert.equal(templates.length,25);
   templates.forEach(name=>assert.match(script,new RegExp(`${name}:\\{bg:`)));
+});
+
+test('Violon sobre conserve sept rendez-vous distincts et une image locale dans les deux formats',async()=>{
+  const start=script.indexOf('  function cardLayout('),end=script.indexOf('\n  function ',start+1);
+  const layout=Function(`${script.slice(start,end)};return cardLayout;`)();
+  for(const [width,height] of [[1600,900],[1080,1080]]){
+    const cards=layout('virtuoso',width,height);
+    assert.equal(cards.length,7);
+    cards.forEach((card,index)=>{
+      assert.ok(card.x>=(width===height?64:400)&&card.w>=600,'le portrait et les textes ont chacun leur place');
+      assert.ok(card.y>=100&&card.y+card.h<height-55&&card.x+card.w<=width-40);
+      if(index)assert.ok(card.y>cards[index-1].y+cards[index-1].h,'les rendez-vous ne se chevauchent pas');
+    });
+  }
+  await access(new URL('../assets/violinist-recital-v1.png',import.meta.url));
+  await access(new URL('../assets/violinist-score-reference.png',import.meta.url));
+  await access(new URL('../virtuoso.css',import.meta.url));
+  assert.match(html,/data-template="virtuoso"[\s\S]*?<strong>Violon sobre<\/strong>/);
+  assert.match(html,/value="virtuoso">Violon sobre<\/option>/);
+});
+
+test('les sept portées complètes suivent les 28 mesures dans leur ordre exact',async()=>{
+  const start=script.indexOf('  const RECITAL_SYSTEMS'),end=script.indexOf('  const TEMPLATE_STYLE',start);
+  const render=Function('clamp',`${script.slice(start,end)};return recitalScoreMarkup;`)((n,min,max)=>Math.max(min,Math.min(max,n)));
+  for(let index=0;index<7;index++){
+    const markup=render(index);
+    assert.ok(markup.includes(`data-score-first="${index*4+1}" data-score-last="${index*4+4}"`));
+    assert.ok(markup.includes(`assets/violinist-score-system-${index+1}.svg`));
+    const svg=await readFile(new URL(`../assets/violinist-score-system-${index+1}.svg`,import.meta.url),'utf8');
+    assert.match(svg,/<path[^>]+d="/);
+    assert.doesNotMatch(svg,/<image/);
+    assert.match(svg,/data-engraving="vexflow-4\.2\.5"/);
+    assert.doesNotMatch(svg,/<image|@font-face|https?:\/\/(?!www\.w3\.org)/);
+  }
+});
+
+test('les 28 mesures transcrites conservent leur métrique et les détails de la référence',async()=>{
+  const score=JSON.parse(await readFile(new URL('../assets/violinist-score.json',import.meta.url),'utf8'));
+  assert.equal(score.meter,'3/4');assert.equal(score.key,'F');
+  assert.deepEqual(score.systems.map(s=>s.first),[1,5,9,13,17,21,25]);
+  const measures=score.systems.flatMap(system=>system.measures);
+  assert.equal(measures.length,28);
+  for(const [index,measure] of measures.entries()){
+    if(measure.rest)continue;
+    const beats=measure.notes.reduce((sum,[,duration,dots],noteIndex)=>{
+      const beat={q:1,h:2,'8':.5,'16':.25}[duration]*(dots?1.5:1);
+      const tuple=measure.tuplet;
+      return sum+beat*(tuple&&noteIndex>=tuple.first&&noteIndex<=tuple.last?tuple.occupied/tuple.count:1);
+    },0);
+    assert.ok(Math.abs(beats-3)<1e-8,`mesure ${index+1} : ${beats} temps`);
+  }
+  assert.deepEqual(measures[8].notes,[['d/4','8'],['f/4','8'],['d/5','h']]);
+  assert.deepEqual(measures[17].notes.map(n=>n[0]),['d/4','e/4','f/4','g/4','a/4','bb/4','c/5','d/5']);
+  assert.deepEqual(measures[17].tuplet,{first:0,last:6,count:7,occupied:4});
+  assert.deepEqual(measures[21].ornament,{note:1,type:'mordent'});
+  assert.equal(measures.filter(m=>m.rest).length,13);
+});
+
+test('la migration du récital agrandit les cartes carrées standard sans déplacer les cartes personnalisées',()=>{
+  const start=script.indexOf('  function migrateRecitalLayout'),end=script.indexOf('  async function start',start);
+  const project={template:'virtuoso',width:1080,height:1080,elements:[{builtIn:true,type:'day',variant:'virtuoso',dayIndex:0,x:410,y:242,w:612,h:98},{builtIn:true,type:'day',variant:'virtuoso',dayIndex:1,x:420,y:352,w:612,h:98}]};
+  const layoutStart=script.indexOf('  function cardLayout('),layoutEnd=script.indexOf('\n  function ',layoutStart+1);
+  Function('project',`${script.slice(layoutStart,layoutEnd)};${script.slice(start,end)};migrateRecitalLayout();`)(project);
+  assert.equal(project.elements[0].y,242);assert.equal(project.elements[0].h,98);assert.equal(project.elements[0].x,64);assert.equal(project.elements[0].w,952);
+  assert.equal(project.elements[1].x,420);assert.equal(project.elements[1].y,352);assert.equal(project.elements[1].h,98);
+});
+
+test('les portées restent entières à droite de la colonne des jours et horaires',async()=>{
+  const recitalCss=await readFile(new URL('../virtuoso.css',import.meta.url),'utf8');
+  const scoreLeft=Number(recitalCss.match(/\.variant-virtuoso \.elDay__scoreNotes\{position:absolute;left:(\d+)px/)[1]);
+
+  assert.ok(scoreLeft>=24+160+16,'la partition laisse libre la colonne des jours en 16:9');
+  assert.ok(scoreLeft>=18+222+16,'la partition laisse aussi libres les titres et les notes');
+  assert.match(recitalCss,/object-fit:contain/);
+});
+
+test('le modèle retiré ne laisse aucun graphisme et ses sauvegardes conservent leur contenu',async()=>{
+  assert.doesNotMatch(html,/data-template="metalcore"|value="metalcore"|Rituel d’acier/);
+  assert.doesNotMatch(css,/metalcore/);
+  assert.doesNotMatch(script,/function occultRelics|metalcore:\{bg:|refreshMetalcore/);
+  const start=script.indexOf('  async function load(){'),end=script.indexOf('\n  function backgroundCss',start);
+  const loadSaved=Function('saved',`let project,missingImageCount;const STORAGE_KEY='test',MODEL_REVISION=21,clone=value=>structuredClone(value);
+    const localStorage={getItem:()=>JSON.stringify(saved)},validateProject=raw=>({...raw,template:raw.template==='metalcore'?'cloud':raw.template}),hydrateImages=async()=>0;
+    const buildTemplate=name=>{project.template=name;project.elements=[{id:'replacement',type:'day',builtIn:true}];};
+    const migrateV1=()=>false,defaultProject=()=>{throw new Error('unexpected reset');};
+    ${script.slice(start,end)};return load().then(()=>project);`);
+  const days=Array.from({length:7},(_,i)=>({name:`Jour ${i}`,time:'21h',imageAssetId:`image-${i}`,imageSrc:`data:image/png;base64,${i}`}));
+  const custom={id:'personal-note',type:'text',text:'Mon texte',builtIn:false};
+  const migrated=await loadSaved({template:'metalcore',modelRevision:21,days,elements:[{id:'old-decor',builtIn:true},custom]});
+  assert.equal(migrated.template,'cloud');assert.deepEqual(migrated.days,days);
+  assert.ok(!migrated.elements.some(e=>e.id==='old-decor'));
+  assert.deepEqual(migrated.elements.find(e=>e.id===custom.id),custom);
+});
+
+test('le parcours revient en arrière, avance et réutilise l’export à la dernière étape',()=>{
+  const start=script.indexOf('  function moveJourney('),end=script.indexOf('\n  function ',start+1);
+  const steps=Function(`return ${script.match(/const JOURNEY_STEPS = (\[[\s\S]*?\n  \]);/)[1]}`)();
+  const run=Function('state','JOURNEY_STEPS',`const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    const document={querySelector:selector=>selector==='.tabBtn.isActive'?{dataset:{panel:state.panel}}:{focus:()=>{state.focused=true}}};
+    const activatePanel=panel=>{state.panel=panel},els={export:{disabled:state.disabled,click:()=>{state.exports++}}};
+    ${script.slice(start,end)};moveJourney(state.direction);return state;`);
+  assert.equal(run({panel:'planning',direction:-1,exports:0},steps).panel,'planning');
+  assert.equal(run({panel:'planning',direction:1,exports:0},steps).panel,'templates');
+  assert.equal(run({panel:'design',direction:-1,exports:0},steps).panel,'templates');
+  const last=run({panel:'elements',direction:1,exports:0},steps);
+  assert.equal(last.exports,1);assert.equal(last.panel,'elements');
+  assert.equal(run({panel:'elements',direction:1,exports:0,disabled:true},steps).exports,0);
+});
+
+test('K-pop / J-pop garde sept cartes lisibles dans les limites des deux formats',()=>{
+  const start=script.indexOf('  function cardLayout('),end=script.indexOf('\n  function ',start+1);
+  const layout=Function(`${script.slice(start,end)};return cardLayout;`)();
+  for(const [width,height] of [[1600,900],[1080,1080]]){
+    const cards=layout('idolpop',width,height);
+    assert.equal(cards.length,7);
+    cards.forEach((card,index)=>{
+      assert.ok(card.w>=220&&card.h>=250,'les noms longs et le contenu ont assez de place');
+      assert.ok(card.x>=0&&card.y>=0&&card.x+card.w<=width&&card.y+card.h<=height);
+      for(const other of cards.slice(index+1))assert.ok(card.x+card.w<=other.x||other.x+other.w<=card.x||card.y+card.h<=other.y||other.y+other.h<=card.y,'les cartes ne se chevauchent pas');
+    });
+  }
 });
 
 test('la bibliothèque de modèles reste simple avec des cartes compactes',()=>{
@@ -83,21 +204,6 @@ test('Carnet des saisons fournit une composition originale utilisable toute l’
   assert.match(script,/function seasonGarden\(\)/);
   for(const token of ['tp-seasonboard','template-seasonboard','variant-seasonboard'])assert.match(css,new RegExp(`\\.${token}`));
   assert.doesNotMatch(script,/seasonboard[^\n]*(portrait|photo|citrouille|pumpkin)/i);
-});
-
-test('Rituel d’acier fournit un rituel morbide avec grimoire, dagues, chaînes et crâne',()=>{
-  assert.match(html,/value="metalcore">Rituel d’acier<\/option>/);
-  assert.match(html,/data-template="metalcore"[\s\S]*<strong>Rituel d’acier<\/strong>/);
-  assert.match(script,/metalcore:\{bg:/);
-  assert.match(script,/if\(style==='metalcore'\)/);
-  assert.match(script,/if\(name==='metalcore'\)/);
-  assert.match(script,/function occultRelics\(\)/);
-  for(const relic of ['Grimoire obscur','Crâne rituel','Dagues croisées','Chaînes du rituel'])assert.match(script,new RegExp(relic));
-  assert.doesNotMatch(script,/metalSigil|ironCathedral|Cathédrale d’acier/);
-  assert.match(script,/refreshMetalcore=project\.template==='metalcore'&&previousRevision<19/);
-  for(const token of ['tp-metalcore','template-metalcore','variant-metalcore'])assert.match(css,new RegExp(`\\.${token}`));
-  assert.match(css,/\.variant-metalcore \.elDay__name\{[^}]*max-width:100%[^}]*white-space:normal[^}]*overflow:visible[^}]*text-overflow:clip/);
-  assert.doesNotMatch(css,/\.variant-metalcore \.elDay__name::before\{content:"☠"/);
 });
 
 test('les SVG intégrés conservent leurs caractères UTF-8',()=>{
@@ -277,7 +383,7 @@ test('le fond du planning peut être uni ou dégradé depuis le panneau Design',
   assert.ok(disclosure);
   assert.doesNotMatch(disclosure[1],/\bopen\b/);
   assert.ok(designPanel.indexOf('Personnaliser le modèle')<designPanel.indexOf('class="backgroundColorDisclosure"'));
-  assert.ok(designPanel.indexOf('class="backgroundColorDisclosure"')<designPanel.indexOf('Arrière-plan du planning'));
+  assert.ok(designPanel.indexOf('class="backgroundColorDisclosure"')<designPanel.indexOf('Image et transparence'));
 });
 
 test('le planning rapide guide, valide et génère la semaine sans service distant',()=>{
@@ -342,7 +448,7 @@ test('Duo et plus accepte de deux à sept jours et se réorganise',()=>{
   assert.match(script,/function reflowSpotlightCards\(\)/);
   assert.match(script,/function ensureSpotlightCards\(\)/);
   assert.match(script,/Duo et \+ conserve au moins deux jours affichés/);
-  assert.match(script,/await load\(\);ensureSpotlightCards\(\)/);
+  assert.match(script,/await load\(\);migrateRecitalLayout\(\);ensureSpotlightCards\(\)/);
   assert.match(script,/DUO_TEMPLATES\.has\(previousTemplate\)&&!DUO_TEMPLATES\.has\(name\)[\s\S]*day\.visible=true/);
 });
 
@@ -494,7 +600,7 @@ test('les contrôles ergonomiques essentiels restent à portée',()=>{
   assert.doesNotMatch(html,/Choisis une ambiance|Modèle actuel/);
   assert.match(script,/card\.classList\.toggle\('isActive',active\)/);
   assert.match(css,/\.randomMixBtn\{/);
-  assert.match(html,/data-panel-content="design"[\s\S]*Personnaliser le modèle[\s\S]*Couleurs du fond[\s\S]*Arrière-plan du planning/);
+  assert.match(html,/data-panel-content="design"[\s\S]*Personnaliser le modèle[\s\S]*Couleurs du fond[\s\S]*Image et transparence/);
   const templatesPanel=html.match(/data-panel-content="templates"[\s\S]*?<\/section>/)?.[0]||'';
   assert.doesNotMatch(templatesPanel,/Personnaliser le modèle|Couleurs du fond|Arrière-plan du planning/);
   assert.doesNotMatch(html,/QR Code<\/strong><small>|Jour star<\/strong><small>/);
@@ -520,10 +626,11 @@ test('Random expose cinq verrous et trois tirages récents',()=>{
   assert.match(script,/data-random-recent/);
 });
 
-test('les options de modèle sont repliées par défaut',()=>{
-  const details=[...html.matchAll(/<details class="modelOptions[^"]*"([^>]*)>/g)];
-  assert.equal(details.length,2);
-  details.forEach(match=>assert.doesNotMatch(match[1],/\bopen\b/));
+test('les options avancées sont repliées et le fond est directement accessible',()=>{
+  const model=html.match(/<details class="modelOptions"([^>]*)>/);
+  assert.ok(model);
+  assert.doesNotMatch(model[1],/\bopen\b/);
+  assert.match(html,/<details class="modelOptions backgroundOptions" open>/);
 });
 
 test('le contenu de chaque carte peut être recomposé ou masqué',()=>{
@@ -536,9 +643,9 @@ test('le contenu de chaque carte peut être recomposé ou masqué',()=>{
   assert.match(script,/Composition appliquée à toutes les cartes/);
 });
 
-test('la bibliothèque contient trente-neuf emojis sans illustrations intégrées',()=>{
+test('la bibliothèque contient quarante-quatre emojis sans illustrations intégrées',()=>{
   const emojiBlock=script.match(/const EMOJIS = \[([^\]]+)\]/)?.[1]||'';
-  assert.equal([...emojiBlock.matchAll(/'[^']+'/g)].length,39);
+  assert.equal([...emojiBlock.matchAll(/'[^']+'/g)].length,44);
   assert.match(emojiBlock,/^'🗡️','💚','❤️'/);
   for(const emoji of ['☁️','🎧','🕹️','🐉','🏆','🍄','🌈','🦇','🪄','🎲'])assert.match(script,new RegExp(emoji));
   for(const emoji of ['🎤','🎻','🎼','🎵','💀','📼'])assert.match(script,new RegExp(emoji));
@@ -763,9 +870,9 @@ test('le seul export proposé est le PNG',()=>{
 });
 
 test('la version V2 correspond au paquet et à la documentation',()=>{
-  assert.match(script,/const VERSION = '2\.3\.2'/);
-  assert.equal(packageJson.version,'2.3.2');
-  assert.match(readme,/PlanningGPT V2\.3\.2/);
+  assert.match(script,/const VERSION = '2\.6\.8'/);
+  assert.equal(packageJson.version,'2.6.8');
+  assert.match(readme,/PlanningGPT V2\.6\.8/);
 });
 
 test('les textes libérés conservent les styles calculés des cartes',()=>{

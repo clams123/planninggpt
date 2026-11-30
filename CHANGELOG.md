@@ -1,5 +1,84 @@
 # Historique des versions
 
+## 2.6.8 — Gravure musicale
+
+- remplace la vectorisation de capture par une gravure des notes, silences, liaisons et ornements ;
+- conserve les 28 mesures et le septolet de la référence dans un fichier de transcription vérifiable ;
+- produit sept SVG autonomes avec des symboles musicaux réguliers, sans dépendance supplémentaire dans le navigateur.
+
+## 2.6.7 — Contours musicaux lissés
+
+- remplace les marches de pixels des contours par des courbes vectorielles locales ;
+- conserve les segments droits des portées, les trous des notes et la mise en page.
+
+## 2.6.6 — Composition de récital lisible
+
+- sépare les informations du stream et les partitions en deux zones sans chevauchement ;
+- donne au programme toute la largeur en carré, avec le violon dans l’en-tête ;
+- élargit la colonne programme en 16:9 et retire les marges blanches inutiles des SVG sans changer la musique.
+
+## 2.6.5 — Colonne des jours préservée
+
+- replace les partitions complètes à droite des jours et horaires dans les deux formats ;
+- conserve le chevauchement autorisé derrière les titres du programme.
+
+## 2.6.4 — Priorité à la lisibilité des partitions
+
+- étend chaque portée complète sur toute la carte, derrière les textes ;
+- élargit les cartes carrées pour agrandir les notes sans supprimer de mesures ;
+- conserve les positions personnalisées lors de la migration des cartes standard.
+
+## 2.6.3 — Partition complète et lisible
+
+- intègre les sept portées et les 28 mesures de la nouvelle référence dans leur ordre ;
+- vectorise les tracés de la capture pour conserver une partition nette à l’export ;
+- réserve une bande aux partitions et agrandit les cartes carrées sans écraser les positions personnalisées.
+
+## 2.6.2 — La partition de référence, dans l’ordre
+
+- reprend directement les 16 mesures de la capture fournie, sans redessiner les notes ;
+- répartit les mesures 9 à 24 du lundi au dimanche, dans l’ordre exact de lecture (2, 2, 2, 2, 3, 3 et 2 mesures) ;
+- place « Jour star » sur le bord supérieur gauche de sa ligne, hors des notes ;
+- marque l’ancien motif répétitif « A-supprimer-violinist-score.svg ».
+
+## 2.6.1 — Violon sobre et nouveaux emojis
+
+- renomme « Violoniste 2 » en « Violon sobre » dans la bibliothèque et le sélecteur rapide, sans modifier les plannings sauvegardés ;
+- ajoute cinq emojis absents de la liste : 🎹, 🎸, 🎨, 📚 et 🦊, soit 44 au total.
+
+## 2.6.0 — Violoniste 2
+
+- ajoute une composition de récital originale : photographie générée d’un violon de concert, palette charbon/champagne et typographie éditoriale ;
+- répartit les sept journées en programme vertical, avec une mise en page dédiée en 16:9 et carré ;
+- conserve les données, images de jour, réglages et calques modifiables, ainsi que le premier modèle Partition de violon ;
+- garde l’ancienne migration de « Violon v2 » distincte du nouveau modèle.
+- utilise des portées et notes de musique comme grille du programme, avec un titre calligraphique et des rendez-vous en italique ;
+- ajoute une famille calligraphique locale dans les réglages de typographie, sans chargement de police distant.
+
+## 2.5.1 — En-têtes d’étape compacts
+
+- retire les quatre sous-textes des étapes et leur code associé ;
+- réduit l’espacement des en-têtes pour laisser davantage de place aux contrôles.
+
+## 2.5.0 — Un studio mieux guidé
+
+- retire « Rituel d’acier » de la bibliothèque et du moteur graphique ;
+- convertit les anciens plannings de ce modèle vers Cloud gaming, en conservant les journées, leurs images et les calques personnels ;
+- ajoute un parcours libre en quatre étapes, les boutons Précédent/Suivant et un accès à l’export en fin de parcours ;
+- affiche clairement l’étape active et le nom du modèle au-dessus du planning ;
+- affine les surfaces du studio, la navigation et l’état vide de l’inspecteur ;
+- retire les styles du modèle supprimé et les anciens styles de recherche et de filtres inutilisés ;
+- marque avec « A-supprimer- » six anciennes images de portail, le dossier de stickers vide et l’ancien dossier de métadonnées node_modules.
+
+## 2.4.0 — Pop stage et studio simplifié
+
+- ajoute K-pop / J-pop, un modèle original inspiré des photocards et des pochettes d’albums, disponible en 16:9 et carré ;
+- harmonise les contrôles du studio, les contrastes, les tailles de texte et les états clavier ;
+- replie les réglages de position, de composition et d’opacité dans l’inspecteur ;
+- rend les options d’image et de transparence directement accessibles dans Design ;
+- conserve les vignettes compactes, les quatre onglets, les modèles et les fonctionnalités existantes ;
+- applique les recommandations adaptées des guides fournis, avec respect du mouvement réduit et sans dépendance réseau.
+
 ## 2.3.2 — Réinitialisation toujours accessible
 
 - ajoute un bouton compact « Reset » à droite de l’aide dans la barre supérieure ;

@@ -1,10 +1,19 @@
-# PlanningGPT V2.3.2
+# PlanningGPT V2.6.8
 
 **PlanningGPT** est un éditeur gratuit permettant de créer facilement un planning hebdomadaire personnalisé pour Twitch et les réseaux sociaux. Il propose de nombreux thèmes prédéfinis pour démarrer rapidement, tout en permettant de personnaliser entièrement les fonds, y compris leur transparence. Ajoutez vos images, textes, emojis, QR codes et effets, déplacez librement chaque élément ou utilisez le mode Random personnalisable, puis exportez le résultat en PNG. Tout fonctionne directement dans le navigateur, sans compte ni installation.
 
 PlanningGPT V2 associe les données structurées de la semaine à un éditeur visuel inspiré des outils de composition libre.
 
 ## Ce que permet la V2
+
+- Composer un programme avec « Violon sobre » : portrait de violon de concert, fond charbon, accents champagne, titre éditorial et sept rendez-vous alignés. Le premier modèle Partition de violon reste disponible.
+- Retrouver la partition complète fournie (28 mesures), en tracés vectoriels, avec une portée par jour dans son ordre exact en grand format à côté des informations du stream, sans chevauchement, avec le badge « Jour star » placé hors des notes.
+
+- Se repérer dans un parcours libre en quatre étapes : Contenu, Modèles, Design et Éléments. Les boutons Précédent/Suivant accompagnent la création sans bloquer l’accès direct aux onglets.
+- Identifier le modèle actif au-dessus de l’aperçu et exporter depuis la dernière étape ou la barre supérieure.
+
+- Créer un planning K-pop / J-pop : photocards colorées, disque chromé, étoiles de scène et sept journées entièrement modifiables, aux formats 16:9 et carré.
+- Utiliser un studio plus lisible : navigation sobre, contrôles agrandis, réglages secondaires repliables et accès direct à l’image de fond et à la transparence.
 
 - Modifier le contenu des sept jours indépendamment de la composition graphique.
 - Sélectionner une carte puis déplacer directement chacun de ses textes à l'intérieur de ses limites.
@@ -15,12 +24,11 @@ PlanningGPT V2 associe les données structurées de la semaine à un éditeur vi
 - Régler indépendamment l’opacité de l’image de chaque jour sans atténuer les textes, la bordure ou la carte.
 - Utiliser le dégradé du modèle, importer une image comme fond global, la déplacer, la zoomer et l’étirer dans le même éditeur non destructif que les images de jour, ou exporter le planning sur un fond entièrement transparent.
 - Régler l’opacité de l’image de fond globale indépendamment du reste du planning.
-- Choisir parmi vingt-quatre modèles structurellement différents, dont Esport arena, Carnet des saisons, Rituel d’acier, Aventure, Aventure 2, Affiche, Twitch Live, Résonance WuWa, Duo et +, Duo Néon, Duo astral, Horreur VHS, Partition de violon et Fantasy VII.
+- Choisir parmi vingt-cinq modèles structurellement différents, dont K-pop / J-pop, Esport arena, Carnet des saisons, Aventure, Aventure 2, Affiche, Twitch Live, Résonance WuWa, Duo et +, Duo Néon, Duo astral, Horreur VHS, Partition de violon, Violon sobre et Fantasy VII.
 - Parcourir davantage de modèles grâce à des vignettes plus compactes, sans ajouter de filtres ; l’onglet actif est conservé après actualisation.
 - Le modèle Esport arena réunit dans une identité de tournoi originale les codes de plusieurs disciplines compétitives, sans logo ni ressource distante. Ses sept libellés — MOBA, FPS, MMORPG, VERSUS, RACING, DANCE et BATTLE ROYAL — sont des calques texte sélectionnables et entièrement modifiables.
 - Le modèle Duo astral dispose d’une véritable carte des constellations en arrière-plan pour renforcer sa profondeur céleste.
 - Le modèle Carnet des saisons mêle printemps, été, automne et hiver dans une composition originale : cartes organiques, cycle coloré et frise vectorielle, sans photo ni ressource distante imposée.
-- Le modèle Rituel d’acier propose une identité hardcore, métal et gothique : charbon, acier usé, rouge profond, grimoire obscur, dagues, chaînes et crânes. Ses cartes prennent la forme de pages noires marquées par un rituel, sans cadres gothiques lourds.
 - Utiliser Aventure 2 pour répartir les sept jours dans sept portails indépendants de même importance, avec l’image du jeu fondue sous une double jointure de brume magique bleue, sans grand portail central.
 - Composer une affiche pour une journée précise avec une accroche, un mot vedette, un bandeau plateforme, trois créneaux détaillés, une annonce bonus et un message final ; chaque bloc reste modifiable comme un calque normal.
 - Composer librement Duo et + avec deux à sept jours choisis dans la semaine ; les cartes sont automatiquement recentrées et redimensionnées quand leur nombre change.
@@ -32,14 +40,14 @@ PlanningGPT V2 associe les données structurées de la semaine à un éditeur vi
 - Recomposer chaque carte en mode classique, affiche illustrée, jour en vedette ou image seule, puis afficher ou masquer séparément le jour, l’horaire, le titre et la note. Une composition peut être appliquée à toutes les cartes en un clic.
 - Transformer n’importe quel modèle avec onze modificateurs accessibles directement sous les modèles : affiche, ticket, restaurant, RPG, journal de bord, anime, marathon, sortie de jeu, subathon, découverte indé et challenge.
 - Désigner un jour star, mis en avant visuellement et interprété par le modificateur actif.
-- Ajouter du texte, des formes et trente-neuf emojis, dont l’épée, les cœurs vert et rouge et l’alien de Space Invaders.
+- Ajouter du texte, des formes et quarante-quatre emojis, dont l’épée, les cœurs vert et rouge et l’alien de Space Invaders.
 - Importer ses propres images.
 - Recadrer chaque image sans modifier le fichier d’origine : remplissage ou image entière, zoom de 10 à 300 %, déplacement libre et étirement horizontal ou vertical.
 - Remplacer une image tout en conservant son calque et ses dimensions.
 - Ajouter un QR Code local, déplaçable, redimensionnable et recolorable, inclus dans l’export PNG.
 - Déplacer et redimensionner les éléments directement sur le canvas.
 - Régler position, taille, rotation, opacité et couleurs.
-- Composer une typographie complète : neuf familles locales, graisse, italique, casse, alignement et cinq effets de texte.
+- Composer une typographie complète : dix familles locales, dont une calligraphie, graisse, italique, casse, alignement et cinq effets de texte.
 - Appliquer globalement six familles réellement distinctes : Moderne, Élégante, Machine, Manuscrite, Bande dessinée et Condensée. Les réglages fins restent disponibles élément par élément.
 - Choisir un jour et sélectionner immédiatement sa carte, puis la déplacer directement sur le planning ou au clavier.
 - Séparer en un clic le nom du jour, l’horaire, le titre et la note en calques indépendants : chaque texte reste lié aux données du jour mais peut être placé librement, y compris hors de sa carte, puis regroupé à tout moment.
@@ -75,8 +83,17 @@ Les contrôles vérifient la syntaxe, la cohérence HTML/JavaScript, les modèle
 
 ## Structure
 
+Les principes retenus des guides de design demandés et les contraintes à préserver sont documentés dans [DESIGN_GUIDANCE.md](DESIGN_GUIDANCE.md).
+
+### Fichiers marqués pour suppression
+
+Les fichiers et dossiers préfixés `A-supprimer-` sont conservés pour récupération, mais ne sont plus utilisés par le site. Cela concerne six anciennes images de portail (electric-ring v1/v2, magic-ring v3/v5, portal-joint v6/v7), l’ancien dossier de stickers vide et les anciennes métadonnées `node_modules`. Les images actuelles d’Aventure et d’Aventure 2 restent à leur place. Le gestionnaire de paquets peut recréer `node_modules` pour ses métadonnées : ce dossier n’est pas nécessaire à la publication du site.
+
 - `index.html` : interface du studio.
 - `v2.css` : disposition, canvas, éléments et responsive.
+- `studio.css` : interface simplifiée, accessibilité des contrôles et adaptation aux petits écrans.
+- `idolpop.css` : thème K-pop / J-pop et sa vignette.
+- `virtuoso.css` : thème Violon sobre ; son image est stockée localement dans `assets/violinist-recital-v1.png`.
 - `v2.js` : modèles, calques, manipulation, sauvegarde et export PNG.
 - `storage.js` : stockage IndexedDB des images personnelles.
 - `libs/qrcode.local.js` : génération locale du QR Code, sans service distant.
