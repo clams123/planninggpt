@@ -92,12 +92,6 @@ Les contrôles vérifient la syntaxe, la cohérence HTML/JavaScript, les modèle
 
 ## Structure
 
-Les principes retenus des guides de design demandés et les contraintes à préserver sont documentés dans [DESIGN_GUIDANCE.md](DESIGN_GUIDANCE.md).
-
-### Fichiers regroupés dans `a_supprimer`
-
-Les ressources inutilisées sont déplacées dans `a_supprimer` en conservant leur dossier d’origine. Ce dossier contient l’ancien motif de partition, la première capture partielle remplacée par la référence complète, et les métadonnées locales `node_modules`. Aucun de ces fichiers n’est chargé par le site. Ils sont conservés pour récupération et peuvent être omis de la publication GitHub Pages.
-
 - `index.html` : interface du studio.
 - `v2.css` : disposition, canvas, éléments et responsive.
 - `studio.css` : interface simplifiée, accessibilité des contrôles et adaptation aux petits écrans.
