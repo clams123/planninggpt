@@ -56,7 +56,7 @@ test('Violon sobre conserve sept rendez-vous distincts et une image locale dans 
     });
   }
   await access(new URL('../assets/violinist-recital-v1.png',import.meta.url));
-  await access(new URL('../assets/violinist-score-reference.png',import.meta.url));
+  await access(new URL('../assets/violinist-score-complete.png',import.meta.url));
   await access(new URL('../virtuoso.css',import.meta.url));
   assert.match(html,/data-template="virtuoso"[\s\S]*?<strong>Violon sobre<\/strong>/);
   assert.match(html,/value="virtuoso">Violon sobre<\/option>/);
@@ -692,7 +692,7 @@ test('chaque jour peut recevoir une image recadrée, transparente et exportée',
 test('choisir un jour sélectionne directement sa carte',()=>{
   assert.match(script,/function selectDayForEditing/);
   assert.match(script,/selectedId=card\?\.id\|\|''/);
-  assert.match(script,/if\(element\?\.type==='day'\|\|element\?\.dayField\)\{selectedDay=element\.dayIndex;renderDays\(\);\}/);
+  assert.match(script,/if\(active\?\.type==='day'\|\|active\?\.dayField\)\{selectedDay=active\.dayIndex;renderDays\(\);\}/);
   assert.doesNotMatch(html,/selectDayCardBtn/);
 });
 
@@ -870,9 +870,9 @@ test('le seul export proposé est le PNG',()=>{
 });
 
 test('la version V2 correspond au paquet et à la documentation',()=>{
-  assert.match(script,/const VERSION = '2\.6\.8'/);
-  assert.equal(packageJson.version,'2.6.8');
-  assert.match(readme,/PlanningGPT V2\.6\.8/);
+  assert.match(script,/const VERSION = '2\.7\.1'/);
+  assert.equal(packageJson.version,'2.7.1');
+  assert.match(readme,/PlanningGPT V2\.7\.1/);
 });
 
 test('les textes libérés conservent les styles calculés des cartes',()=>{

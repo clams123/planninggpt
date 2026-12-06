@@ -32,3 +32,7 @@ Identifiant interne `virtuoso`, distinct de l’ancien `violin2` retiré. Direct
 La référence complète est conservée dans `assets/violinist-score-complete.png`. La transcription `assets/violinist-score.json` contient les 28 mesures dans l’ordre : silences, hauteurs, durées, points, liaisons, septolet 7:4 et mordant de la mesure 22. Le script de préparation `scripts/engrave-recital.cjs` grave sept SVG autonomes avec VexFlow 4.2.5, dont les symboles sont de vrais tracés vectoriels. Le site ne charge aucune bibliothèque musicale ni police distante. Préparation uniquement : Node, VexFlow 4.2.5 et jsdom 26 ; `SCORE_MODULE_ROOT` peut viser un dossier node_modules externe. Les anciens scripts de conversion de capture sont préfixés `A-supprimer-`.
 
 Chaque ligne réserve une colonne de 240 px aux jours, horaires, titres et notes ; la partition commence à 260 px, sans chevauchement. Le programme utilise toute la largeur en carré, avec un violon discret dans l’en-tête, et une colonne élargie en 16:9.
+
+## Outils de composition — V2.7.0
+
+Garder l’interface sobre : menu Projet replié, favoris directement sur les vignettes, commandes de groupe uniquement en sélection multiple. Les dates servent aux sauvegardes et au message Discord sans réécrire les textes du planning. Les repères et cadres de sélection sont des éléments d’édition, exclus de l’export. Les sauvegardes incluent les images personnelles en données embarquées et utilisent un schéma versionné ; aucun service distant n’intervient.

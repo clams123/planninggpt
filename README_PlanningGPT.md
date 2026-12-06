@@ -1,10 +1,19 @@
-# PlanningGPT V2.6.8
+# PlanningGPT V2.7.1
 
 **PlanningGPT** est un éditeur gratuit permettant de créer facilement un planning hebdomadaire personnalisé pour Twitch et les réseaux sociaux. Il propose de nombreux thèmes prédéfinis pour démarrer rapidement, tout en permettant de personnaliser entièrement les fonds, y compris leur transparence. Ajoutez vos images, textes, emojis, QR codes et effets, déplacez librement chaque élément ou utilisez le mode Random personnalisable, puis exportez le résultat en PNG. Tout fonctionne directement dans le navigateur, sans compte ni installation.
 
 PlanningGPT V2 associe les données structurées de la semaine à un éditeur visuel inspiré des outils de composition libre.
 
 ## Ce que permet la V2
+
+- Sauvegarder un projet complet dans un fichier `.planninggpt`, avec ses images personnelles et ses groupes, puis le rouvrir dans PlanningGPT depuis le menu **Projet**. Les images externes et les fichiers incompatibles sont refusés ; l’ouverture peut être annulée via l’historique.
+- Préparer la semaine suivante depuis le même menu : une sauvegarde de la semaine actuelle est téléchargée, puis la copie avance de sept jours en conservant le contenu et la composition. Le champ **Semaine du** sert aux fichiers et au message Discord ; les textes personnalisés du PNG restent libres.
+- Aligner les éléments sur les bords, centres et espacements égaux avec des repères discrets pendant le déplacement. Le bouton **Repères** les désactive ; maintenir **Alt** suspend temporairement l’aimantation.
+- Sélectionner plusieurs calques avec **Maj + clic**, puis les grouper, dissocier, déplacer, redimensionner, dupliquer ou supprimer ensemble. Une poignée commune apparaît sur la sélection ; les calques verrouillés restent protégés.
+- Épingler ses modèles favoris grâce à l’étoile des vignettes : ils remontent automatiquement en tête, sans recherche ni filtre.
+- Contrôler les petites tailles, les faibles contrastes et les superpositions entre textes à partir de leur affichage réel, en complément des alertes d’images manquantes et de contenu hors cadre.
+- Préparer un message Discord daté, modifiable et copiable, avec les jours visibles, horaires, jeux et notes. Aucun message n’est envoyé automatiquement.
+
 
 - Composer un programme avec « Violon sobre » : portrait de violon de concert, fond charbon, accents champagne, titre éditorial et sept rendez-vous alignés. Le premier modèle Partition de violon reste disponible.
 - Retrouver la partition complète fournie (28 mesures), en tracés vectoriels, avec une portée par jour dans son ordre exact en grand format à côté des informations du stream, sans chevauchement, avec le badge « Jour star » placé hors des notes.
@@ -85,9 +94,9 @@ Les contrôles vérifient la syntaxe, la cohérence HTML/JavaScript, les modèle
 
 Les principes retenus des guides de design demandés et les contraintes à préserver sont documentés dans [DESIGN_GUIDANCE.md](DESIGN_GUIDANCE.md).
 
-### Fichiers marqués pour suppression
+### Fichiers regroupés dans `a_supprimer`
 
-Les fichiers et dossiers préfixés `A-supprimer-` sont conservés pour récupération, mais ne sont plus utilisés par le site. Cela concerne six anciennes images de portail (electric-ring v1/v2, magic-ring v3/v5, portal-joint v6/v7), l’ancien dossier de stickers vide et les anciennes métadonnées `node_modules`. Les images actuelles d’Aventure et d’Aventure 2 restent à leur place. Le gestionnaire de paquets peut recréer `node_modules` pour ses métadonnées : ce dossier n’est pas nécessaire à la publication du site.
+Les ressources inutilisées sont déplacées dans `a_supprimer` en conservant leur dossier d’origine. Ce dossier contient l’ancien motif de partition, la première capture partielle remplacée par la référence complète, et les métadonnées locales `node_modules`. Aucun de ces fichiers n’est chargé par le site. Ils sont conservés pour récupération et peuvent être omis de la publication GitHub Pages.
 
 - `index.html` : interface du studio.
 - `v2.css` : disposition, canvas, éléments et responsive.
@@ -96,6 +105,7 @@ Les fichiers et dossiers préfixés `A-supprimer-` sont conservés pour récupé
 - `virtuoso.css` : thème Violon sobre ; son image est stockée localement dans `assets/violinist-recital-v1.png`.
 - `v2.js` : modèles, calques, manipulation, sauvegarde et export PNG.
 - `storage.js` : stockage IndexedDB des images personnelles.
+- `qol.js` : fichiers de projet portables, dates, texte Discord et calculs des repères et groupes.
 - `libs/qrcode.local.js` : génération locale du QR Code, sans service distant.
 - `tests/` : contrats automatiques sans dépendance externe.
 - `CHANGELOG.md` : historique synthétique.
